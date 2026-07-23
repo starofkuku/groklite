@@ -34,7 +34,7 @@ uv run python register_lite_app.py
 
 ## Docker 一体封装（推荐）
 
-公开镜像：`${DOCKERHUB_USERNAME}/groklite:1.2.24`（或 `:latest`；由 GitHub Actions 推送到 Docker Hub）
+公开镜像：`${DOCKERHUB_USERNAME}/groklite:<version>`（GitHub Actions 每次只推 **一个版本号 tag**，例如 `:1.2.24`；不推 `latest` / `sha-*`）
 
 历史参考镜像：`puritan3116/groklite8:1.2.24`
 
@@ -59,14 +59,14 @@ docker compose logs -f
 ### 发布公共镜像
 
 ```bash
-# 推荐：推送到 GitHub → Actions「Docker Hub」自动构建推送
+# 推荐：改 pyproject.toml version 后 push main，或打 git tag vX.Y.Z
+# Actions「Docker Hub」只会推送一个 tag： $DOCKERHUB_USERNAME/groklite:X.Y.Z
 # 需在仓库 Secrets 配置 DOCKERHUB_USERNAME / DOCKERHUB_TOKEN
 
-# 或本地手动：
-docker build -t "$DOCKERHUB_USERNAME/groklite:1.2.24" \
-  -t "$DOCKERHUB_USERNAME/groklite:latest" .
-docker push "$DOCKERHUB_USERNAME/groklite:1.2.24"
-docker push "$DOCKERHUB_USERNAME/groklite:latest"
+# 或本地手动（同样只打版本号）：
+VER=1.2.24
+docker build -t "$DOCKERHUB_USERNAME/groklite:$VER" .
+docker push "$DOCKERHUB_USERNAME/groklite:$VER"
 ```
 
 发布前确认：

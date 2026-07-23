@@ -10,7 +10,7 @@ USER_NAME="${DOCKERHUB_USER:-${DOCKERHUB_USERNAME:-starofkuku}}"
 # Public Docker Hub repo name (NOT the private git repo name).
 IMAGE_NAME="${DOCKERHUB_IMAGE:-groklite}"
 VERSION="${VERSION:-1.2.24}"
-LATEST_TAG="${USER_NAME}/${IMAGE_NAME}:latest"
+# Single version tag only (no :latest / :sha-*).
 VERSION_TAG="${USER_NAME}/${IMAGE_NAME}:${VERSION}"
 
 echo "[publish] checking docker login..."
@@ -42,11 +42,10 @@ echo "[publish] building $VERSION_TAG (includes Camoufox browser; may take a whi
 docker build \
   --pull \
   -t "$VERSION_TAG" \
-  -t "$LATEST_TAG" \
   .
 
 echo "[publish] quick image privacy smoke..."
-docker run --rm "$LATEST_TAG" sh -c '
+docker run --rm "$VERSION_TAG" sh -c '
   set -e
   test ! -f /app/.env
   test ! -d /app/data
@@ -57,19 +56,17 @@ docker run --rm "$LATEST_TAG" sh -c '
   echo privacy_smoke_ok
 '
 
-echo "[publish] pushing..."
+echo "[publish] pushing single tag..."
 docker push "$VERSION_TAG"
-docker push "$LATEST_TAG"
 
 echo
 echo "[publish] done"
 echo "  $VERSION_TAG"
-echo "  $LATEST_TAG"
 echo
 echo "Server test:"
-echo "  docker pull $LATEST_TAG"
+echo "  docker pull $VERSION_TAG"
 echo "  mkdir -p ./data/register_lite"
 echo "  docker run -d --name grok-register-lite -p 8788:8788 --shm-size=1g \\"
 echo "    -v \"\$PWD/data/register_lite:/data\" \\"
 echo "    -e GROK_REGISTER_ADMIN_BOOTSTRAP_PASSWORD='改成强密码' \\"
-echo "    $LATEST_TAG"
+echo "    $VERSION_TAG"
