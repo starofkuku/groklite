@@ -1,0 +1,40 @@
+[project]
+name = "grok-register-lite"
+version = "1.2.24"
+description = "Grok 注册机：本地 SQLite 注册、账号管理、SSO/Auth 导出，以及 Grok2API/CPA 导入控制台"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  # --- register-lite API ---
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.32.0",
+  "httpx>=0.27.0",
+  "curl-cffi>=0.7.0",
+  "socksio>=1.0.0",
+  "pydantic>=2.0.0",
+  "python-multipart>=0.0.9",
+  "requests>=2.31.0",
+  "python-dotenv>=1.0.0",
+  # --- turnstile-solver (local Camoufox) ---
+  # pins aligned to puritan3116/groklite8 image (2026-07-19)
+  "quart==0.20.0",
+  "camoufox==0.5.3",
+  "patchright==1.61.2",
+  "playwright==1.60.0",
+  "browserforge==1.2.4",
+  "rich==15.0.0",
+  "rich-click==1.9.8",
+  "python-socks[asyncio]>=2.4.3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "ruff>=0.8.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
